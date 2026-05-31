@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decor Dreams | Bespoke Home Decor & Interior Finishes</title>
+  <meta name="description" content="Decor Dreams creates premium media walls, fitted kitchen cupboards, suspended ceilings, wardrobes, tiling, paving, painting and wall finishes.">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #11100e;
+      --muted: #68635d;
+      --paper: #fbfaf7;
+      --ivory: #f4f0e8;
+      --charcoal: #181613;
+      --line: rgba(17, 16, 14, .14);
+      --gold: #c9a24a;
+      --gold-deep: #957326;
+      --white: #ffffff;
+      --shadow: 0 24px 70px rgba(17, 16, 14, .16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, Arial, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    @keyframes fadeLift {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes softZoom {
+      from {
+        transform: scale(1.08);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes floatCard {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @keyframes sheen {
+      from {
+        transform: translateX(-120%) skewX(-18deg);
+      }
+      to {
+        transform: translateX(220%) skewX(-18deg);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .8s ease, transform .8s ease;
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      background: var(--charcoal);
+      color: rgba(255,255,255,.76);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 9px 28px;
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      text-align: center;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(251, 250, 247, .93);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: grid;
+      grid-template-columns: 220px 1fr auto;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      background: var(--white);
+      border: 1px solid rgba(201, 162, 74, .32);
+      padding: 4px;
+    }
+
+    .brand-name {
+      display: grid;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .brand-name strong {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 25px;
+      line-height: .96;
+      white-space: nowrap;
+    }
+
+    .brand-name span {
+      color: var(--gold-deep);
+      font-size: 10px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      color: #39352f;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .button::after {
+      content: "";
+      position: absolute;
+      inset: -40% auto -40% 0;
+      width: 34%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.42), transparent);
+      transform: translateX(-120%) skewX(-18deg);
+      pointer-events: none;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      background: #000;
+    }
+
+    .button:hover::after {
+      animation: sheen .8s ease;
+    }
+
+    .button.secondary {
+      color: var(--ink);
+      background: transparent;
+      border-color: var(--line);
+    }
+
+    .button.gold {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #18130a;
+    }
+
+    .hero {
+      min-height: calc(100vh - 104px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(420px, .82fr);
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .hero-copy {
+      padding: clamp(54px, 7vw, 108px) 7vw 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      animation: fadeLift .9s ease .15s both;
+    }
+
+    .eyebrow {
+      color: var(--gold-deep);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      margin: 0;
+      line-height: .96;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 770px;
+      margin-top: 16px;
+      font-size: clamp(58px, 8vw, 124px);
+      font-weight: 700;
+    }
+
+    .hero-copy p {
+      max-width: 590px;
+      margin: 26px 0 0;
+      color: var(--muted);
+      font-size: clamp(16px, 1.5vw, 20px);
+      overflow-wrap: anywhere;
+    }
+
+    .hero-actions {
+      margin-top: 34px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-proof {
+      margin-top: 58px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .proof-item {
+      padding: 18px 18px 18px 0;
+      border-right: 1px solid var(--line);
+    }
+
+    .proof-item:last-child {
+      border-right: 0;
+      padding-left: 18px;
+    }
+
+    .proof-item strong {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .proof-item span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 620px;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.28)),
+        url("https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1500&q=85") center/cover;
+      animation: softZoom 1.2s ease both;
+    }
+
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      inset: 34px;
+      border: 1px solid rgba(255,255,255,.46);
+      pointer-events: none;
+    }
+
+    .floating-card {
+      position: absolute;
+      left: 34px;
+      right: 34px;
+      bottom: 34px;
+      background: rgba(251, 250, 247, .92);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 18px;
+      align-items: center;
+      animation: floatCard 5.5s ease-in-out infinite;
+    }
+
+    .floating-card img {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+      background: var(--white);
+      border: 1px solid rgba(201, 162, 74, .36);
+      padding: 7px;
+    }
+
+    .floating-card strong {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .floating-card > div {
+      min-width: 0;
+    }
+
+    .floating-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .section {
+      padding: 88px 28px;
+    }
+
+    .section.dark {
+      background: var(--charcoal);
+      color: var(--white);
+    }
+
+    .section.ivory {
+      background: var(--ivory);
+    }
+
+    .container {
+      max-width: 1184px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(280px, .45fr);
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 42px;
+    }
+
+    h2 {
+      margin-top: 12px;
+      font-size: clamp(42px, 5vw, 78px);
+    }
+
+    .section-head p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .dark .section-head p,
+    .dark .service-card p,
+    .dark .process p {
+      color: rgba(255,255,255,.68);
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid rgba(255,255,255,.16);
+      border-left: 1px solid rgba(255,255,255,.16);
+    }
+
+    .service-card {
+      min-height: 260px;
+      padding: 26px;
+      border-right: 1px solid rgba(255,255,255,.16);
+      border-bottom: 1px solid rgba(255,255,255,.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,0));
+      transition: background .25s ease, transform .25s ease, border-color .25s ease;
+    }
+
+    .service-card:hover {
+      background:
+        linear-gradient(180deg, rgba(201,162,74,.18), rgba(255,255,255,.035));
+      border-color: rgba(201,162,74,.38);
+      transform: translateY(-4px);
+    }
+
+    .service-card small {
+      color: var(--gold);
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .service-card h3 {
+      margin-top: 38px;
+      font-size: 32px;
+      line-height: 1;
+    }
+
+    .service-card p {
+      margin: 16px 0 0;
+      font-size: 14px;
+    }
+
+    .feature-band {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .image-stack {
+      display: grid;
+      grid-template-columns: 1fr .72fr;
+      gap: 14px;
+      align-items: end;
+    }
+
+    .image-stack img {
+      width: 100%;
+      height: 560px;
+      object-fit: cover;
+      box-shadow: var(--shadow);
+      transition: transform .7s ease, filter .7s ease;
+    }
+
+    .image-stack:hover img {
+      filter: saturate(1.05) contrast(1.02);
+      transform: scale(1.018);
+    }
+
+    .image-stack img:last-child {
+      height: 380px;
+      margin-bottom: -34px;
+    }
+
+    .feature-copy {
+      padding-left: 24px;
+    }
+
+    .feature-copy p {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 17px;
+      margin: 22px 0 0;
+    }
+
+    .ticks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .tick {
+      border-top: 1px solid var(--line);
+      padding-top: 13px;
+      color: #312d27;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .portfolio {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 16px;
+    }
+
+    .portfolio-main,
+    .portfolio-side {
+      position: relative;
+      overflow: hidden;
+      min-height: 560px;
+      background: #ddd;
+    }
+
+    .portfolio-side {
+      display: grid;
+      gap: 16px;
+      background: transparent;
+    }
+
+    .project {
+      position: relative;
+      min-height: 272px;
+      overflow: hidden;
+      background: #ddd;
+    }
+
+    .portfolio img,
+    .project img {
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    .portfolio-main:hover img,
+    .project:hover img {
+      transform: scale(1.035);
+    }
+
+    .gallery-strip {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .gallery-tile {
+      position: relative;
+      min-height: 250px;
+      overflow: hidden;
+      background: #ddd;
+      isolation: isolate;
+    }
+
+    .gallery-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.54));
+      z-index: 1;
+    }
+
+    .gallery-tile img {
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
+      object-fit: cover;
+      transition: transform .7s ease, filter .7s ease;
+    }
+
+    .gallery-tile:hover img {
+      filter: saturate(1.08);
+      transform: scale(1.07);
+    }
+
+    .gallery-tile span {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      z-index: 2;
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 24px;
+      color: var(--white);
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,.72));
+    }
+
+    .caption strong {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .caption span {
+      color: rgba(255,255,255,.78);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+    }
+
+    .process {
+      background: var(--paper);
+      padding: 32px;
+      min-height: 250px;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .process:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 40px rgba(17,16,14,.12);
+    }
+
+    .process span {
+      color: var(--gold-deep);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .process h3 {
+      margin-top: 42px;
+      font-size: 36px;
+    }
+
+    .process p {
+      color: var(--muted);
+      margin: 16px 0 0;
+      font-size: 14px;
+    }
+
+    .contact-panel {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      background: var(--charcoal);
+      color: var(--white);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .contact-copy {
+      padding: clamp(34px, 5vw, 64px);
+    }
+
+    .contact-copy p {
+      color: rgba(255,255,255,.68);
+      max-width: 520px;
+      margin: 20px 0 0;
+    }
+
+    .contact-actions {
+      margin-top: 30px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .contact-image {
+      min-height: 500px;
+      background:
+        linear-gradient(90deg, rgba(24,22,19,.18), rgba(24,22,19,0)),
+        url("https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=85") center/cover;
+    }
+
+    footer {
+      padding: 42px 28px;
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .footer-inner {
+      max-width: 1184px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-inner strong {
+      color: var(--ink);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 26px;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 25;
+      min-height: 54px;
+      padding: 0 20px;
+      border: 1px solid rgba(255,255,255,.35);
+      background: #1f8f54;
+      color: white;
+      box-shadow: 0 18px 45px rgba(31,143,84,.32);
+    }
+
+    @media (max-width: 980px) {
+      .nav-inner {
+        grid-template-columns: 1fr auto;
+      }
+
+      .links {
+        display: none;
+      }
+
+      .hero,
+      .feature-band,
+      .portfolio,
+      .contact-panel,
+      .section-head {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 0;
+      }
+
+      .hero-visual {
+        min-height: 520px;
+        order: -1;
+      }
+
+      .hero-copy {
+        padding-top: 48px;
+      }
+
+      .services {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .gallery-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .feature-copy {
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding-inline: 18px;
+        gap: 8px;
+        flex-direction: column;
+      }
+
+      .nav-inner {
+        padding: 12px 18px;
+      }
+
+      .brand-name strong {
+        font-size: 22px;
+      }
+
+      .nav-actions .secondary {
+        display: none;
+      }
+
+      .nav-actions {
+        display: none;
+      }
+
+      .button {
+        min-height: 42px;
+        padding-inline: 14px;
+        font-size: 11px;
+      }
+
+      .hero-visual {
+        min-height: 440px;
+      }
+
+      .hero-visual::after {
+        inset: 18px;
+      }
+
+      .floating-card {
+        left: 18px;
+        right: auto;
+        width: calc(100% - 36px);
+        bottom: 18px;
+        grid-template-columns: 70px 1fr;
+        padding: 16px;
+      }
+
+      .floating-card img {
+        width: 70px;
+        height: 70px;
+      }
+
+      .floating-card strong {
+        font-size: 24px;
+      }
+
+      .hero-copy {
+        padding-inline: 22px;
+      }
+
+      .hero-copy p {
+        max-width: calc(100vw - 44px);
+      }
+
+      .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      h1 {
+        font-size: 54px;
+      }
+
+      .hero-proof,
+      .services,
+      .ticks,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .proof-item,
+      .proof-item:last-child {
+        padding-left: 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .proof-item:last-child {
+        border-bottom: 0;
+      }
+
+      .section {
+        padding: 62px 20px;
+      }
+
+      .image-stack {
+        grid-template-columns: 1fr;
+      }
+
+      .image-stack img,
+      .image-stack img:last-child {
+        height: 340px;
+        margin-bottom: 0;
+      }
+
+      .portfolio-main,
+      .portfolio-side,
+      .project {
+        min-height: 340px;
+      }
+
+      .gallery-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-tile {
+        min-height: 300px;
+      }
+
+      .contact-image {
+        min-height: 340px;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .whatsapp-float {
+        right: 14px;
+        bottom: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span>Bespoke interiors and home finishes</span>
+    <span>Call or WhatsApp 0778882435</span>
+  </div>
+
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="Decor Dreams home">
+        <img src="decor-dreams-mark.jpeg" alt="Decor Dreams logo">
+        <span class="brand-name">
+          <strong>Decor Dreams</strong>
+          <span>We Decor Your Dreams</span>
+        </span>
+      </a>
+      <div class="links" aria-label="Page sections">
+        <a href="#services">Services</a>
+        <a href="#craft">Craft</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a class="button secondary" href="tel:0778882435">Call</a>
+        <a class="button" href="https://wa.me/263778882435?text=Hello%20Decor%20Dreams%2C%20I%20would%20like%20a%20quote%20for%20my%20home%20decor%20project.">WhatsApp</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow">Premium home decor store and interior finishes</span>
+        <h1 id="hero-title">Tailored spaces with a luxury finish.</h1>
+        <p>Decor Dreams designs and installs media walls, fitted cupboards, ceilings, wardrobes, tiling, paving, painting and refined wall finishes for homes that deserve a polished signature.</p>
+        <div class="hero-actions">
+          <a class="button gold" href="#contact">Book a consultation</a>
+          <a class="button secondary" href="#services">Explore services</a>
+        </div>
+        <div class="hero-proof" aria-label="Decor Dreams highlights">
+          <div class="proof-item">
+            <strong>8+</strong>
+            <span>Interior services</span>
+          </div>
+          <div class="proof-item">
+            <strong>1</strong>
+            <span>Trusted project team</span>
+          </div>
+          <div class="proof-item">
+            <strong>24h</strong>
+            <span>Quote response</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual" role="img" aria-label="Elegant modern lounge interior with premium finishes">
+        <div class="floating-card">
+          <img src="decor-dreams-logo.jpeg" alt="Decor Dreams brand mark">
+          <div>
+            <strong>We Decor Your Dreams</strong>
+            <span>From concept to clean installation, every line, joint and surface is finished with intention.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark reveal" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">What we create</span>
+            <h2>Premium build-ins, finishes and decor upgrades.</h2>
+          </div>
+          <p>A complete service menu for refreshing a single feature wall or transforming the whole home with coordinated materials and careful installation.</p>
+        </div>
+        <div class="services">
+          <article class="service-card reveal" style="--delay: 40ms">
+            <small>01</small>
+            <div>
+              <h3>Media wall TV stands</h3>
+              <p>Custom TV walls with storage, lighting, display niches and a refined focal-point finish.</p>
+            </div>
+          </article>
+          <article class="service-card reveal" style="--delay: 90ms">
+            <small>02</small>
+            <div>
+              <h3>Fitted kitchen cupboards</h3>
+              <p>Smart kitchen storage designed around your room, appliances and preferred look.</p>
+            </div>
+          </article>
+          <article class="service-card reveal" style="--delay: 140ms">
+            <small>03</small>
+            <div>
+              <h3>BIC wardrobes</h3>
+              <p>Built-in cupboards for bedrooms and dressing areas with clean lines and practical interiors.</p>
+            </div>
+          </article>
+          <article class="service-card reveal" style="--delay: 190ms">
+            <small>04</small>
+            <div>
+              <h3>Suspended ceilings</h3>
+              <p>Modern ceiling features, bulkheads and lighting-ready details for a hotel-like atmosphere.</p>
+            </div>
+          </article>
+          <article class="service-card reveal" style="--delay: 240ms">
+            <small>05</small>
+            <div>
+              <h3>Wall skimming</h3>
+              <p>Smooth wall preparation for crisp paintwork, feature finishes and high-end interiors.</p>
+            </div>
+          </article>
+          <article class="service-card reveal" style="--delay: 290ms">
+            <small>06</small>
+            <div>
+              <h3>Painting</h3>
+              <p>Interior and exterior painting with colour guidance and neat surface preparation.</p>
+            </div>
+          </article>
+          <article class="service-card reveal" style="--delay: 340ms">
+            <small>07</small>
+            <div>
+              <h3>Tiling</h3>
+              <p>Floor and wall tiling for kitchens, bathrooms, lounges and outdoor entertainment areas.</p>
+            </div>
+          </article>
+          <article class="service-card reveal" style="--delay: 390ms">
+            <small>08</small>
+            <div>
+              <h3>Paving bricks</h3>
+              <p>Durable paving for driveways, walkways and courtyards with a tidy premium finish.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ivory reveal" id="craft">
+      <div class="container feature-band">
+        <div class="image-stack">
+          <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=950&q=85" alt="Modern fitted kitchen cupboards">
+          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=760&q=85" alt="Premium lounge with custom media wall">
+        </div>
+        <div class="feature-copy">
+          <span class="eyebrow">Designed to look expensive because it is considered</span>
+          <h2>Every surface should feel planned, measured and finished.</h2>
+          <p>The site style is intentionally minimal and image-led, but the Decor Dreams treatment adds stronger typography, gold brand detailing, and service-focused storytelling so customers immediately understand the workmanship on offer.</p>
+          <div class="ticks">
+            <div class="tick">On-site measurements and advice</div>
+            <div class="tick">Material and colour coordination</div>
+            <div class="tick">Storage built around daily use</div>
+            <div class="tick">Neat finishing and cleanup</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Signature looks</span>
+            <h2>Rooms that sell the dream before the quote.</h2>
+          </div>
+          <p>Use this section for finished client photos later. For now, the layout gives Decor Dreams the same premium gallery energy clients expect from a high-end decor brand.</p>
+        </div>
+        <div class="portfolio">
+          <article class="portfolio-main">
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85" alt="Elegant living room with custom interior finishes">
+            <div class="caption">
+              <span>Media walls and lounges</span>
+              <strong>Feature walls that anchor the room.</strong>
+            </div>
+          </article>
+          <div class="portfolio-side">
+            <article class="project">
+              <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85" alt="Luxury bedroom wardrobe and wall finish">
+              <div class="caption">
+                <span>Wardrobes</span>
+                <strong>Storage with a fitted look.</strong>
+              </div>
+            </article>
+            <article class="project">
+              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="Outdoor paving and home entrance">
+              <div class="caption">
+                <span>Paving and exteriors</span>
+                <strong>First impressions from the gate.</strong>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="gallery-strip" aria-label="More Decor Dreams inspiration">
+          <article class="gallery-tile reveal" style="--delay: 80ms">
+            <img src="https://images.unsplash.com/photo-1556912173-3bb406ef7e8d?auto=format&fit=crop&w=760&q=85" alt="Premium fitted kitchen cupboards">
+            <span>Kitchen cupboards</span>
+          </article>
+          <article class="gallery-tile reveal" style="--delay: 140ms">
+            <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=760&q=85" alt="Elegant suspended ceiling and lounge lighting">
+            <span>Suspended ceilings</span>
+          </article>
+          <article class="gallery-tile reveal" style="--delay: 200ms">
+            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=760&q=85" alt="Luxury tiling in a modern bathroom">
+            <span>Tiling</span>
+          </article>
+          <article class="gallery-tile reveal" style="--delay: 260ms">
+            <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=760&q=85" alt="Fresh wall painting and finishing work">
+            <span>Painting</span>
+          </article>
+          <article class="gallery-tile reveal" style="--delay: 320ms">
+            <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=760&q=85" alt="Modern outdoor paving and entrance finish">
+            <span>Paving bricks</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ivory reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">How we work</span>
+            <h2>A clear route from idea to installation.</h2>
+          </div>
+          <p>Simple enough for small home upgrades, structured enough for full-room transformations.</p>
+        </div>
+        <div class="process-grid">
+          <article class="process reveal" style="--delay: 80ms">
+            <span>Step 01</span>
+            <h3>Consult</h3>
+            <p>Share your room, measurements, inspiration and budget. We help shape the right solution.</p>
+          </article>
+          <article class="process reveal" style="--delay: 160ms">
+            <span>Step 02</span>
+            <h3>Design</h3>
+            <p>Materials, finish choices and layout details are aligned before work begins.</p>
+          </article>
+          <article class="process reveal" style="--delay: 240ms">
+            <span>Step 03</span>
+            <h3>Install</h3>
+            <p>The Decor Dreams team handles the build, surfaces and finishing with care.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="contact">
+      <div class="container contact-panel">
+        <div class="contact-copy">
+          <span class="eyebrow">Start your project</span>
+          <h2>Ready to decor your dream?</h2>
+          <p>Send photos of your space on WhatsApp and tell us what you need: media wall, kitchen cupboards, ceiling, BIC wardrobe, wall skimming, painting, tiling or paving.</p>
+          <div class="contact-actions">
+            <a class="button gold" href="https://wa.me/263778882435?text=Hello%20Decor%20Dreams%2C%20I%20would%20like%20a%20quote%20for%20my%20home%20decor%20project.">WhatsApp 0778882435</a>
+            <a class="button secondary" href="tel:0778882435">Call 0778882435</a>
+          </div>
+        </div>
+        <div class="contact-image" role="img" aria-label="Premium finished interior"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>Decor Dreams</strong>
+        <div>Media walls, fitted cupboards, ceilings, skimming, painting, tiling and paving.</div>
+      </div>
+      <div>Call or WhatsApp: <a href="tel:0778882435">0778882435</a></div>
+    </div>
+  </footer>
+
+  <a class="button whatsapp-float" href="https://wa.me/263778882435?text=Hello%20Decor%20Dreams%2C%20I%20would%20like%20a%20quote%20for%20my%20home%20decor%20project.">WhatsApp</a>
+
+  <script>
+    const revealItems = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle("in-view", entry.isIntersecting);
+        });
+      }, {
+        threshold: 0.14,
+        rootMargin: "0px 0px -8% 0px"
+      });
+
+      revealItems.forEach((item) => revealObserver.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add("in-view"));
+    }
+  </script>
+</body>
+</html>
