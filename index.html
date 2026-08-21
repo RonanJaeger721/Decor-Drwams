@@ -253,20 +253,19 @@
     }
 
     .hero {
-      min-height: calc(100vh - 104px);
+      min-height: 660px;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(420px, .82fr);
+      grid-template-columns: minmax(0, 1fr) minmax(380px, .72fr);
       border-bottom: 1px solid var(--line);
       background: var(--paper);
     }
 
     .hero-copy {
-      padding: clamp(54px, 7vw, 108px) 7vw 64px;
+      padding: clamp(44px, 5.5vw, 78px) 6vw 54px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       min-width: 0;
-      animation: fadeLift .9s ease .15s both;
     }
 
     .eyebrow {
@@ -280,34 +279,38 @@
     h1, h2, h3 {
       font-family: "Cormorant Garamond", Georgia, serif;
       margin: 0;
-      line-height: .96;
+      line-height: 1.02;
       letter-spacing: 0;
     }
 
     h1 {
-      max-width: 770px;
-      margin-top: 16px;
-      font-size: clamp(58px, 8vw, 124px);
+      max-width: 610px;
+      margin-top: 14px;
+      font-size: clamp(44px, 5.6vw, 76px);
       font-weight: 700;
     }
 
+    h1 span {
+      display: block;
+    }
+
     .hero-copy p {
-      max-width: 590px;
-      margin: 26px 0 0;
+      max-width: 560px;
+      margin: 18px 0 0;
       color: var(--muted);
-      font-size: clamp(16px, 1.5vw, 20px);
+      font-size: clamp(15px, 1.25vw, 18px);
       overflow-wrap: anywhere;
     }
 
     .hero-actions {
-      margin-top: 34px;
+      margin-top: 24px;
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
     }
 
     .hero-proof {
-      margin-top: 58px;
+      margin-top: 34px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       border-top: 1px solid var(--line);
@@ -315,7 +318,7 @@
     }
 
     .proof-item {
-      padding: 18px 18px 18px 0;
+      padding: 16px 16px 16px 0;
       border-right: 1px solid var(--line);
     }
 
@@ -327,7 +330,7 @@
     .proof-item strong {
       display: block;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 28px;
+      font-size: 25px;
       line-height: 1;
     }
 
@@ -343,11 +346,10 @@
 
     .hero-visual {
       position: relative;
-      min-height: 620px;
+      min-height: 560px;
       background:
         linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.28)),
         url("https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1500&q=85") center/cover;
-      animation: softZoom 1.2s ease both;
     }
 
     .hero-visual::after {
@@ -365,17 +367,16 @@
       bottom: 34px;
       background: rgba(251, 250, 247, .92);
       box-shadow: var(--shadow);
-      padding: 24px;
+      padding: 20px;
       display: grid;
-      grid-template-columns: 92px 1fr;
-      gap: 18px;
+      grid-template-columns: 76px 1fr;
+      gap: 16px;
       align-items: center;
-      animation: floatCard 5.5s ease-in-out infinite;
     }
 
     .floating-card img {
-      width: 92px;
-      height: 92px;
+      width: 76px;
+      height: 76px;
       object-fit: contain;
       background: var(--white);
       border: 1px solid rgba(201, 162, 74, .36);
@@ -385,7 +386,7 @@
     .floating-card strong {
       display: block;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 30px;
+      font-size: 26px;
       line-height: 1;
     }
 
@@ -400,8 +401,46 @@
       overflow-wrap: anywhere;
     }
 
+    .quick-services {
+      position: relative;
+      z-index: 2;
+      max-width: 1184px;
+      margin: -46px auto 0;
+      padding: 0 28px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      filter: drop-shadow(0 22px 45px rgba(17,16,14,.14));
+    }
+
+    .quick-item {
+      background: var(--white);
+      border-top: 4px solid var(--gold);
+      padding: 22px;
+    }
+
+    .quick-item:nth-child(even) {
+      border-top-color: var(--ink);
+    }
+
+    .quick-item strong {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      color: var(--ink);
+      font-size: 25px;
+      line-height: 1;
+    }
+
+    .quick-item span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
     .section {
-      padding: 88px 28px;
+      padding: 74px 28px;
     }
 
     .section.dark {
@@ -802,6 +841,10 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
+      .quick-services {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
       .gallery-strip {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -841,7 +884,8 @@
       }
 
       .hero-visual {
-        min-height: 440px;
+        min-height: 320px;
+        order: initial;
       }
 
       .hero-visual::after {
@@ -851,27 +895,31 @@
       .floating-card {
         left: 18px;
         right: auto;
-        width: calc(100% - 36px);
+        width: min(330px, calc(100vw - 36px));
         bottom: 18px;
-        grid-template-columns: 70px 1fr;
+        grid-template-columns: 58px 1fr;
         padding: 16px;
       }
 
       .floating-card img {
-        width: 70px;
-        height: 70px;
+        width: 58px;
+        height: 58px;
       }
 
       .floating-card strong {
-        font-size: 24px;
+        font-size: 22px;
       }
 
       .hero-copy {
-        padding-inline: 22px;
+        padding: 34px 22px 42px;
+        order: -1;
+        max-width: 100vw;
+        overflow: hidden;
       }
 
       .hero-copy p {
-        max-width: calc(100vw - 44px);
+        max-width: min(320px, calc(100vw - 54px));
+        overflow-wrap: anywhere;
       }
 
       .hero-actions {
@@ -880,11 +928,22 @@
       }
 
       h1 {
-        font-size: 54px;
+        max-width: min(330px, calc(100vw - 54px));
+        font-size: 36px;
+        line-height: 1.06;
+      }
+
+      .eyebrow {
+        display: block;
+        max-width: min(320px, calc(100vw - 54px));
+        overflow-wrap: anywhere;
+        letter-spacing: .12em;
+        line-height: 1.5;
       }
 
       .hero-proof,
       .services,
+      .quick-services,
       .ticks,
       .process-grid {
         grid-template-columns: 1fr;
@@ -903,6 +962,16 @@
 
       .section {
         padding: 62px 20px;
+      }
+
+      .quick-services {
+        margin: 0;
+        padding: 0 20px 38px;
+        filter: none;
+      }
+
+      .quick-item {
+        padding: 20px;
       }
 
       .image-stack {
@@ -976,9 +1045,9 @@
   <main id="home">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <span class="eyebrow">Premium home decor store and interior finishes</span>
-        <h1 id="hero-title">Tailored spaces with a luxury finish.</h1>
-        <p>Decor Dreams designs and installs media walls, fitted cupboards, ceilings, wardrobes, tiling, paving, painting and refined wall finishes for homes that deserve a polished signature.</p>
+        <span class="eyebrow">Home interiors and finishes</span>
+        <h1 id="hero-title"><span>Designed interiors.</span><span>Built to fit your home.</span></h1>
+        <p>Decor Dreams supplies and installs custom media walls, fitted kitchen cupboards, BIC wardrobes, ceilings, wall finishes, tiling and paving.</p>
         <div class="hero-actions">
           <a class="button gold" href="#contact">Book a consultation</a>
           <a class="button secondary" href="#services">Explore services</a>
@@ -1002,12 +1071,31 @@
         <div class="floating-card">
           <img src="decor-dreams-logo.jpeg" alt="Decor Dreams brand mark">
           <div>
-            <strong>We Decor Your Dreams</strong>
-            <span>From concept to clean installation, every line, joint and surface is finished with intention.</span>
+            <strong>Measured. Built. Finished.</strong>
+            <span>Send room photos or dimensions and get practical advice before work begins.</span>
           </div>
         </div>
       </div>
     </section>
+
+    <div class="quick-services" aria-label="Decor Dreams priority services">
+      <div class="quick-item">
+        <strong>Media walls</strong>
+        <span>TV stands, display niches, storage and feature-wall finishes.</span>
+      </div>
+      <div class="quick-item">
+        <strong>Kitchens</strong>
+        <span>Fitted cupboards planned around appliances, storage and daily use.</span>
+      </div>
+      <div class="quick-item">
+        <strong>Wardrobes</strong>
+        <span>BIC storage for bedrooms, dressing rooms and compact spaces.</span>
+      </div>
+      <div class="quick-item">
+        <strong>Finishes</strong>
+        <span>Skimming, painting, suspended ceilings, tiling and paving.</span>
+      </div>
+    </div>
 
     <section class="section dark reveal" id="services">
       <div class="container">
@@ -1106,7 +1194,7 @@
             <span class="eyebrow">Signature looks</span>
             <h2>Rooms that sell the dream before the quote.</h2>
           </div>
-          <p>Use this section for finished client photos later. For now, the layout gives Decor Dreams the same premium gallery energy clients expect from a high-end decor brand.</p>
+          <p>A visual guide to the type of interior upgrades Decor Dreams handles, from fitted storage and feature walls to clean finishing work inside and outside the home.</p>
         </div>
         <div class="portfolio">
           <article class="portfolio-main">
